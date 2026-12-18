@@ -47,6 +47,6 @@ For each question, write two or three sentences in your own words, with one real
 
 6. We use vector similarity search with top-k retrieval, sets for efficient duplicate checks, and a state machine for claim approval.
 
-7. We track token usage, response time, and API costs. LangSmith helps monitor model performance, latency, and token consumption.
+7. My observed Gemini response used 94 tokens, took 4.4 seconds, and required 1 AI call. LangSmith helps track token usage, latency, and API costs.
 
 8. I built the project module by module, tested each feature, and tracked progress using Git. I used Kiro for assistance and reviewed its suggestions before implementing them.
