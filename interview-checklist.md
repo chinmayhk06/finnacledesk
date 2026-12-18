@@ -35,11 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
+1. The system separates the frontend, backend, AI agent, and tools so each component has a clear responsibility. This makes it easier to maintain, test, and extend.
+
+2. The AI retrieves relevant handbook rules and includes their actual rule IDs. We validate these IDs to prevent made-up references.
+
+3. The agent cannot access arbitrary employee data or approve claims independently. We enforce restrictions using input validation, a 4-call limit, and manager approval.
+
+4. The system retries failed API calls up to 3 times using exponential backoff. If all attempts fail, it returns a friendly error message.
+
+5. We use dummy employee and claim data for development. API keys are stored in .env, and employee identity is taken from authenticated context.
+
+6. We use vector similarity search with top-k retrieval, sets for efficient duplicate checks, and a state machine for claim approval.
+
+7. We track token usage, response time, and API costs. LangSmith helps monitor model performance, latency, and token consumption.
+
+8. I built the project module by module, tested each feature, and tracked progress using Git. I used Kiro for assistance and reviewed its suggestions before implementing them.
