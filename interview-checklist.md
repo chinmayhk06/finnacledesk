@@ -37,7 +37,7 @@ For each question, write two or three sentences in your own words, with one real
 
 1. The system separates the frontend, backend, AI agent, and tools so each component has a clear responsibility. This makes it easier to maintain, test, and extend.
 
-2. The AI retrieves relevant handbook rules and includes their actual rule IDs. We validate these IDs to prevent made-up references.
+2. The system searches the handbook and retrieves the five most relevant passages. It checks the rule IDs mentioned in the AI's answer to make sure they actually exist in the retrieved results. In testing, it correctly identified FIN-001 and FIN-007 and did not make up a reference for FIN-099.
 
 3. The agent cannot access arbitrary employee data or approve claims independently. We enforce restrictions using input validation, a 4-call limit, and manager approval.
 
@@ -45,7 +45,7 @@ For each question, write two or three sentences in your own words, with one real
 
 5. We use dummy employee and claim data for development. API keys are stored in .env, and employee identity is taken from authenticated context.
 
-6. We use vector similarity search with top-k retrieval, sets for efficient duplicate checks, and a state machine for claim approval.
+6. We use vector similarity search to find relevant handbook rules based on the meaning of the question. We also use a set to check whether the rule IDs cited by the AI are valid. This helps return relevant answers and avoid incorrect citations.
 
 7. My observed Gemini response used 94 tokens, took 4.4 seconds, and required 1 AI call. LangSmith helps track token usage, latency, and API costs.
 
