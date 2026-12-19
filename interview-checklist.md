@@ -39,7 +39,7 @@ For each question, write two or three sentences in your own words, with one real
 
 2. The system searches the handbook and retrieves the five most relevant passages. It checks the rule IDs mentioned in the AI's answer to make sure they actually exist in the retrieved results. In testing, it correctly identified FIN-001 and FIN-007 and did not make up a reference for FIN-099.
 
-3. The agent cannot access arbitrary employee data or approve claims independently. We enforce restrictions using input validation, a 4-call limit, and manager approval.
+3. I built the get_my_expense_claims tool in finnacle_mcp_server/server.py. It does not accept an employee ID as input; instead, it gets the asker's ID from the request metadata (_meta). This ensures that an employee can only access their own claims, not someone else's.
 
 4. The system retries failed API calls up to 3 times using exponential backoff. If all attempts fail, it returns a friendly error message.
 
