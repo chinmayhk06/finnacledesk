@@ -39,13 +39,13 @@ For each question, write two or three sentences in your own words, with one real
 
 2. The system searches the handbook and retrieves the five most relevant passages. It checks the rule IDs mentioned in the AI's answer to make sure they actually exist in the retrieved results. In testing, it correctly identified FIN-001 and FIN-007 and did not make up a reference for FIN-099.
 
-3. The agent cannot access another employee's claims or keep making unlimited AI calls. I implemented a guard that checks employee IDs before the AI call and an agent limit of 4 AI calls.
+3. The AI cannot approve or reject expense claims on its own. I implemented decide_claim() in claim_rules.py, where Python checks the meal limit, the 30-day deadline and duplicate claims. If something is not valid or cannot be verified, it is either sent for manager review or refused.
 
 4. The system retries failed API calls up to 3 times using exponential backoff. If all attempts fail, it returns a friendly error message.
 
 5. We use dummy employee and claim data for development. API keys are stored in .env, and employee identity is taken from authenticated context.
 
-6. We use vector similarity search to find relevant handbook rules based on the meaning of the question. We also use a set to check whether the rule IDs cited by the AI are valid. This helps return relevant answers and avoid incorrect citations.
+6. I used a set to check for duplicate expense claims. It stores vendor names and expense dates from previous claims, after normalizing the vendor names. This makes it easy and fast to check whether a claim has already been submitted without going through every previous claim.
 
 7. My observed Gemini response used 94 tokens, took 4.4 seconds, and required 1 AI call. LangSmith helps track token usage, latency, and API costs.
 
