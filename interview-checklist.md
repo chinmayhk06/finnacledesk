@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. The system separates the frontend, backend, AI agent, and tools so each component has a clear responsibility. This makes it easier to maintain, test, and extend.
+1. The system has separate parts for the frontend, backend, AI agent and tools. In Module 3b, I used LangGraph to connect the AI model and tools, so the model can request information and generate an answer based on the results.
 
 2. The system searches the handbook and retrieves the five most relevant passages. It checks the rule IDs mentioned in the AI's answer to make sure they actually exist in the retrieved results. In testing, it correctly identified FIN-001 and FIN-007 and did not make up a reference for FIN-099.
 
-3. I built the get_my_expense_claims tool in finnacle_mcp_server/server.py. It does not accept an employee ID as input; instead, it gets the asker's ID from the request metadata (_meta). This ensures that an employee can only access their own claims, not someone else's.
+3. The agent cannot access another employee's claims or keep making unlimited AI calls. I implemented a guard that checks employee IDs before the AI call and an agent limit of 4 AI calls.
 
 4. The system retries failed API calls up to 3 times using exponential backoff. If all attempts fail, it returns a friendly error message.
 
